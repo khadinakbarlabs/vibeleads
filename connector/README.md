@@ -10,7 +10,9 @@ For an assistant with remote MCP support, add this server and sign in with the A
 https://mcp.apify.com/?tools=khadinakbar/vibeleads
 ```
 
-In ChatGPT, add a custom MCP server with OAuth and enable it in your chat. In Claude, add a custom connector under Settings and select Connect. For a terminal or desktop client, the [connection guide](https://www.vibeleads.app/connect) includes instructions for browser sign-in, the local stdio bridge and a token stored in your client’s secret environment.
+In ChatGPT on the web, open **Plugins**, add a custom MCP server with OAuth, and review its tools before selecting it in chat. Your account or workspace must allow custom MCP connections. If a managed app still shows old tools, ask its workspace owner to refresh the app.
+
+In Claude, open **Plugins** and add a custom web connector. If your workspace still shows **Customize**, open **Customize → Connectors**. Connect your Apify account and enable VibeLeads in chat. The [connection guide](https://www.vibeleads.app/connect) covers browser sign-in, the local stdio bridge and the API-token option for local clients.
 
 **Install the playbooks from GitHub.** In Claude Code, run the following commands.
 

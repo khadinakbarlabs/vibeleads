@@ -9,7 +9,7 @@ These rules apply to every VibeLeads skill and command. Follow them first.
 
 ## Start from the seller’s offer
 
-For a seller website, product, service, or returning brand, open [seller projects and buyer intent](references/seller-projects.md). Ask once for an optional website and infer the buyer profile yourself. Call `decide` when the profile is ready or a seller returns. Follow its saved-lead check or search, carry `sellerTracking` into source calls, and report the buyer evidence, next step and actual cost per usable opportunity.
+For a seller website, product, service, or returning brand, follow [seller projects and buyer intent](references/seller-projects.md). Use the website intake returned by `route_leads` when available. Reuse what the seller already shared, build an editable buyer profile, and use `decide` for the next search or check. Show the original buyer evidence, next action and actual cost per usable opportunity.
 
 When the seller introduces their profession or asks where to find clients, use [seller intake and discovery](references/seller-intake.md) and its method map before choosing a local playbook. Do not require a city or company name just to begin.
 
