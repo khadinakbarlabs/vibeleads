@@ -14,7 +14,7 @@
       "name": "vibeleads",
       "source": "./connector",
       "description": "Use the hosted VibeLeads Actor via Apify MCP to plan and run lead searches.",
-      "version": "1.4.2"
+      "version": "1.4.3"
     }
   ],
   "metadata": {
