@@ -50,6 +50,7 @@ Every call is one normal run. Send this input to the VibeLeads tool:
 | `list_nodes` | Lists every step (node) a workflow can use, with live prices | No result fee |
 | `plan_workflow` | Checks a chain of steps and gives the price quote | No result fee |
 | `run_workflow` | Runs the checked chain | Paid, needs approval |
+| `greenhouse_jobs` | Shortlists open roles from one employer's Greenhouse board, see [jobs-shortlist](../jobs-shortlist/SKILL.md) | Paid, needs approval |
 | `plan_leads` | Price quote for a lead search | No result fee |
 | `find_leads` | Finds businesses, checks emails and websites, scores them | Paid, needs approval |
 | `lead_status` | Progress of a list or of website checks | No result fee |
@@ -126,6 +127,8 @@ Lead fields you can rely on: `name`, `category`, `address`, `phone`, `website`, 
 ## 5b. Not sure which tool fits?
 
 Call `suggest_workflow` first. It answers from a fixed table of rules (no AI). For a mix that no playbook covers, follow [build-your-own-workflow](../build-your-own-workflow/SKILL.md).
+
+For open roles from one employer's Greenhouse job board (not leads), follow [jobs-shortlist](../jobs-shortlist/SKILL.md).
 
 ## 6. Errors and what to do
 
