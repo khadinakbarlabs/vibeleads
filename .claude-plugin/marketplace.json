@@ -5,16 +5,16 @@
   },
   "plugins": [
     {
-      "name": "vibeleads-b2b",
-      "source": "./plugin",
-      "description": "Context-aware B2B prospecting, enrichment, email quality, feedback, visual reports and bounded recurring research skills.",
-      "version": "0.5.2"
-    },
-    {
       "name": "vibeleads",
       "source": "./connector",
-      "description": "Use the hosted VibeLeads Actor via Apify MCP to plan and run lead searches.",
-      "version": "1.4.3"
+      "description": "Main way to use VibeLeads: connects to the VibeLeads server at vibeleads.app/mcp with your Apify account. Tools update on the server.",
+      "version": "2.0.0"
+    },
+    {
+      "name": "vibeleads-b2b",
+      "source": "./plugin",
+      "description": "Backup when you cannot add the connector: B2B prospecting skills that run with your own Apify CLI login.",
+      "version": "0.5.2"
     }
   ],
   "metadata": {

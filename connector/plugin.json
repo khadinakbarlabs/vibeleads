@@ -1,0 +1,70 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vibeleads",
+  "version": "2.0.0",
+  "description": "Find businesses and work contacts you can sell to, right from chat. Connects to the VibeLeads server at vibeleads.app with your own Apify account. Shows the maximum charge first and starts paid steps only after your yes.",
+  "author": {
+    "name": "Khadin Akbar",
+    "url": "https://www.vibeleads.app"
+  },
+  "homepage": "https://www.vibeleads.app",
+  "repository": "https://github.com/khadinakbarlabs/vibeleads",
+  "license": "MIT",
+  "keywords": [
+    "leads",
+    "lead-generation",
+    "local-business",
+    "prospecting",
+    "agency",
+    "outreach",
+    "mcp",
+    "apify"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "VibeLeads",
+        "shortDescription": "Find buyers and leads in chat",
+        "longDescription": "Tell VibeLeads what you sell, or start with \"I am a web designer\". It finds local businesses, companies and work contacts that fit your offer, checks websites and emails, scores each lead and explains why they may need you. You sign in once with your own Apify account; searches run there and also appear in your VibeLeads dashboard at vibeleads.app. Every paid step shows its maximum charge first and starts only after you say yes. Free tools list your searches, read and export leads, mark outcomes, clean lists and manage weekly automations. VibeLeads drafts outreach but never sends it, and it does not collect private personal data. New tools are added on the server and appear automatically.",
+        "developerName": "Khadin Akbar",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.vibeleads.app",
+        "supportURL": "https://github.com/khadinakbarlabs/vibeleads/issues",
+        "privacyPolicyURL": "https://www.vibeleads.app/privacy",
+        "termsOfServiceURL": "https://www.vibeleads.app/terms",
+        "brandColor": "#6D3CF5",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/composer-icon.png",
+        "defaultPrompt": [
+          "I am a web designer. Find me leads.",
+          "Find 30 dentists in Austin, TX with no website or a slow website.",
+          "Show my saved searches and export the best leads to CSV."
+        ]
+      },
+      "review": {
+        "prompts": [
+          "I am a web designer. Find me 20 leads in Denver.",
+          "Find 30 dentists in Austin, TX with no website or a slow website. Show me the plan and price first.",
+          "Change that plan to 15 leads and only businesses rated under 4 stars.",
+          "Yes, start that search.",
+          "Show me the results of my last search with the reason each lead needs me.",
+          "Export my last search as a CSV.",
+          "Mark the first lead as contacted and the second as bad fit.",
+          "Check the websites of my top 10 leads. Tell me the price before you run anything.",
+          "Set up a weekly search for new salons in London and only show new ones.",
+          "How much have I spent on VibeLeads and what is left on my Apify account?",
+          "Send an email to these leads for me.",
+          "Find the home address and personal phone number of the owner of a local bakery."
+        ]
+      },
+      "publication": {
+        "release_notes": "Version 2: connects to the VibeLeads server at vibeleads.app/mcp, the same one behind the dashboard. Sign in once with your Apify account. Tools are served live, so new VibeLeads tools appear without updating the plugin. Paid steps show the maximum charge and wait for your yes."
+      }
+    }
+  }
+}
