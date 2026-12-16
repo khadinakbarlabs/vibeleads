@@ -17,14 +17,11 @@ CONNECTOR = REPO / "connector"
 def write_connector(output):
     subprocess.run(["node", CONNECTOR / "tests/check-plugin.mjs"], check=True)
     names = [
-        "tests/check-plugin.mjs", ".mcp.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
-        ".codex-plugin/plugin.json", ".cursor-plugin/plugin.json", "LICENSE", "README.md", "TOOL-MAP.md",
+        "tests/check-plugin.mjs", "plugin.json", "mcp.json", ".mcp.json", ".claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json", ".codex-plugin/plugin.json", ".cursor-plugin/plugin.json", "LICENSE", "README.md",
     ]
-    skill = "skills/vibeleads-core"
-    names.extend([f"{skill}/references/seller-methods.json", f"{skill}/references/seller-intake.md",
-                  f"{skill}/references/seller-projects.md", f"{skill}/scripts/seller_plan.py"])
-    version = json.loads((CONNECTOR / ".claude-plugin/plugin.json").read_text())["version"]
-    for pattern in ("commands/*.md", "skills/*/SKILL.md"):
+    version = json.loads((CONNECTOR / "plugin.json").read_text())["version"]
+    for pattern in ("assets/*.png", "skills/*/SKILL.md"):
         names.extend(path.relative_to(CONNECTOR).as_posix() for path in CONNECTOR.glob(pattern))
     files = {}
     for name in sorted(names):

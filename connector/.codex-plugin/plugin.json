@@ -1,34 +1,48 @@
 {
   "name": "vibeleads",
-  "version": "1.4.3",
-  "description": "Find current buyers for your product or service, save projects and prepare evidence-backed next steps. Hosted calls can incur Apify usage. Paid source searches require your approval.",
+  "version": "2.0.0",
+  "description": "Find businesses and work contacts you can sell to, right from chat. Connects to the VibeLeads server at vibeleads.app with your own Apify account. Shows the maximum charge first and starts paid steps only after your yes.",
   "author": {
-    "name": "Khadin Akbar"
+    "name": "Khadin Akbar",
+    "url": "https://www.vibeleads.app"
   },
+  "homepage": "https://www.vibeleads.app",
+  "repository": "https://github.com/khadinakbarlabs/vibeleads",
   "license": "MIT",
   "keywords": [
     "leads",
-    "local-business",
     "lead-generation",
+    "local-business",
+    "prospecting",
     "agency",
-    "outreach"
+    "outreach",
+    "mcp",
+    "apify"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "VibeLeads",
-    "shortDescription": "Find buyer requests and suitable businesses",
-    "longDescription": "Share your offer or website. Review buyer requests, their dates and how to reply. Save project preferences, update lead outcomes and approve paid source searches or recurring searches when needed.",
+    "shortDescription": "Find buyers and leads in chat",
+    "longDescription": "Tell VibeLeads what you sell, or start with \"I am a web designer\". It finds local businesses, companies and work contacts that fit your offer, checks websites and emails, scores each lead and explains why they may need you. You sign in once with your own Apify account; searches run there and also appear in your VibeLeads dashboard at vibeleads.app. Every paid step shows its maximum charge first and starts only after you say yes. Free tools list your searches, read and export leads, mark outcomes, clean lists and manage weekly automations. VibeLeads drafts outreach but never sends it, and it does not collect private personal data. New tools are added on the server and appear automatically.",
     "developerName": "Khadin Akbar",
-    "category": "Productivity",
+    "category": "Business & Operations",
     "capabilities": [
+      "Interactive",
       "Read",
       "Write"
     ],
+    "websiteURL": "https://www.vibeleads.app",
+    "supportURL": "https://github.com/khadinakbarlabs/vibeleads/issues",
+    "privacyPolicyURL": "https://www.vibeleads.app/privacy",
+    "termsOfServiceURL": "https://www.vibeleads.app/terms",
+    "brandColor": "#6D3CF5",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/composer-icon.png",
     "defaultPrompt": [
-      "I am a video editor.",
-      "Check my saved opportunities and show me where I can apply today.",
-      "Show what I spent per usable opportunity."
+      "I am a web designer. Find me leads.",
+      "Find 30 dentists in Austin, TX with no website or a slow website.",
+      "Show my saved searches and export the best leads to CSV."
     ]
   }
 }

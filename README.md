@@ -8,10 +8,20 @@ The connector and playbooks are MIT-licensed. Searches use the hosted Actor on y
 
 ## Agent setup guide
 
+VibeLeads comes two ways. **Use the connector first.** Use the skills plugin only when your assistant cannot add a connector.
+
+| | Connector (main) | Skills plugin (backup) |
+|---|---|---|
+| What it is | The VibeLeads server at `vibeleads.app/mcp` | Skills that run the VibeLeads Actor with the Apify CLI |
+| Sign-in | Browser sign-in with your Apify account | `apify login` once on your computer |
+| New tools | Appear automatically from the server | Arrive with plugin updates |
+| Dashboard | Your searches also show at [vibeleads.app](https://www.vibeleads.app) | Results stay in your chat and files |
+| Folder | [`connector/`](connector/) | [`plugin/`](plugin/), see [SKILLS-PLUGIN.md](SKILLS-PLUGIN.md) |
+
 **1. Copy the server URL.** Sign in with your own Apify account when prompted.
 
 ```text
-https://mcp.apify.com/?tools=khadinakbar/vibeleads
+https://www.vibeleads.app/mcp
 ```
 
 **2. Add it to your assistant.**
@@ -20,26 +30,26 @@ https://mcp.apify.com/?tools=khadinakbar/vibeleads
 |---|---|
 | ChatGPT | Open **Plugins → + → Add custom MCP server**, paste the URL and choose **OAuth**. In chat, type `@` and select VibeLeads. |
 | Claude | Open **Settings → Connectors → Add custom connector**, paste the URL and connect your Apify account. |
-| Claude Code | `claude mcp add --transport http vibeleads 'https://mcp.apify.com/?tools=khadinakbar/vibeleads'`, then open `/mcp` and sign in. Or install the plugin: `/plugin marketplace add khadinakbarlabs/vibeleads`, then `/plugin install vibeleads@vibeleads-local`. |
-| Codex | `codex mcp add vibeleads --url 'https://mcp.apify.com/?tools=khadinakbar/vibeleads'`. With local plugin support: clone this repo, run `codex plugin marketplace add /absolute/path/to/vibeleads`, then `codex plugin add vibeleads@vibeleads-local`. |
-| Cursor | Add the URL as an HTTP MCP server, or import the complete `connector/` plugin folder with your client's local plugin support. |
-| Other remote MCP clients | Add the URL to your client's HTTP MCP settings. |
+| Claude Code | Install the plugin: `/plugin marketplace add khadinakbarlabs/vibeleads`, then `/plugin install vibeleads@vibeleads-local`, then open `/mcp` and sign in. Or add only the server: `claude mcp add --transport http vibeleads https://www.vibeleads.app/mcp`. |
+| Codex | Clone this repo, run `codex plugin marketplace add /absolute/path/to/vibeleads`, then `codex plugin add vibeleads@vibeleads-local`. Or add only the server: `codex mcp add vibeleads --url https://www.vibeleads.app/mcp`. |
+| Cursor | Add the URL as an HTTP MCP server, or import the [`connector/`](connector/) plugin folder. |
+| Other remote MCP clients | Add the URL to your client's HTTP MCP settings and use OAuth. |
 
 **3. Or let your agent set itself up.** Paste this into an agent that can edit its own MCP settings:
 
 ```text
 Add a remote MCP server named "vibeleads" with the URL
-https://mcp.apify.com/?tools=khadinakbar/vibeleads
+https://www.vibeleads.app/mcp
 Use OAuth sign-in with my Apify account. Keep any token out of chat and out of
-checked-in files. When it is connected, call connection_check and tell me who
-is signed in. Then call lead_agent with action "begin" and ask me what I sell.
+checked-in files. When it is connected, call check_my_account and tell me who
+is signed in. Then call lead_agent and ask me what I sell.
 ```
 
 **4. Say your first sentence.**
 
 > I am a web designer.
 
-VibeLeads proposes buyer groups, looks for open requests when your assistant has public search, and can quote a search for suitable businesses. [Copy the setup prompt or client configuration](https://vibeleads.app/connect) · [Apify Actor and pricing](https://apify.com/khadinakbar/vibeleads)
+VibeLeads proposes buyer groups, plans a search with its maximum charge, and starts only after your yes. [Copy the setup prompt or client configuration](https://www.vibeleads.app/connect) · [Apify Actor and pricing](https://apify.com/khadinakbar/vibeleads)
 
 ## Watch it work
 
@@ -89,19 +99,19 @@ Hosted Actor searches run on your own Apify account, and Apify hosts and bills A
 
 ## Install a local connection
 
-With Node.js 22+ and Claude Code installed, run the following once. It saves a user-level MCP connection across restarts. Open `/mcp` in Claude Code and select VibeLeads. Apify provides browser OAuth when authentication is needed.
+With Node.js 22+ and Claude Code installed, run the following once. It saves a user-level MCP connection across restarts. Open `/mcp` in Claude Code and select VibeLeads. VibeLeads opens browser sign-in with your Apify account when needed.
 
 ```sh
-claude mcp add --scope user --transport stdio vibeleads -- npx --yes mcp-remote@0.16.7 "https://mcp.apify.com/?tools=khadinakbar/vibeleads"
+claude mcp add --scope user --transport stdio vibeleads -- npx --yes mcp-remote@0.16.7 "https://www.vibeleads.app/mcp"
 ```
 
-For another desktop stdio client set the command to `npx` and the arguments to `["--yes","mcp-remote@0.16.7","https://mcp.apify.com/?tools=khadinakbar/vibeleads"]`. If browser authorization is unavailable, set `APIFY_TOKEN` in the local client's secret environment and append `["--header","Authorization: Bearer ${APIFY_TOKEN}"]` to those arguments. The bridge expands the literal variable internally. Keep the token out of chat, URLs and checked-in configuration. [Bridge documentation](https://github.com/punkpeye/mcp-remote) · [Copy the setup prompt or client configuration](https://vibeleads.app/connect)
+For another desktop stdio client set the command to `npx` and the arguments to `["--yes","mcp-remote@0.16.7","https://www.vibeleads.app/mcp"]`. Sign in in the browser when asked. Keep any token out of chat, URLs and checked-in configuration. [Bridge documentation](https://github.com/punkpeye/mcp-remote) · [Copy the setup prompt or client configuration](https://vibeleads.app/connect)
 
 ## Plugins and skills
 
-The original skills package keeps the identifier `vibeleads-b2b@vibeleads-local` and the `plugin/` installation path. It adds research, lead-quality review and reporting skills. Its tagged ZIPs remain available. [B2B skills and install instructions](SKILLS-PLUGIN.md) · [Release downloads](https://github.com/khadinakbarlabs/vibeleads/releases/latest)
+The skills plugin is the backup when you cannot add the connector. It keeps the identifier `vibeleads-b2b@vibeleads-local` and the `plugin/` installation path. It adds research, lead-quality review and reporting skills. Its tagged ZIPs remain available. [B2B skills and install instructions](SKILLS-PLUGIN.md) · [Release downloads](https://github.com/khadinakbarlabs/vibeleads/releases/latest)
 
-Claude Code can also use this checkout’s project-level MCP entry. Choose either the plugin connection or the project connection to avoid registering the same server twice. To verify a checkout without starting an Actor, set `APIFY_TOKEN` in your environment and run `node examples/check-connector.mjs`. The command checks registered seller routing, project storage and readback methods without executing them. A missing feature returns a failing exit code and recovery instructions. Check the actions shown in your chat as well.
+Claude Code can also use this checkout’s project-level MCP entry. Choose either the plugin connection or the project connection to avoid registering the same server twice. To check the plugin files offline, run `node connector/tests/check-plugin.mjs`. The tools themselves come live from the server, so check the actions shown in your chat as well.
 
 ## Run the web app
 
@@ -117,4 +127,4 @@ A seller project can use your website to draft a buyer profile, remember your pr
 
 ## Release archives
 
-This checkout builds the connected VibeLeads 1.4.3 and VibeLeads B2B 0.5.2 candidates. The public downloads page shows which versions have been released. Choose a root ZIP for a host importer or a portable ZIP to extract the named plugin directory. Verify the download against `SHA256SUMS.txt`. To reproduce all four archives from a checkout, run `python3 scripts/package_distribution.py --output /absolute/path/outside-the-checkout`.
+This checkout builds the connected VibeLeads 2.0.0 and VibeLeads B2B 0.5.2 candidates. The public downloads page shows which versions have been released. Choose a root ZIP for a host importer or a portable ZIP to extract the named plugin directory. Verify the download against `SHA256SUMS.txt`. To reproduce all four archives from a checkout, run `python3 scripts/package_distribution.py --output /absolute/path/outside-the-checkout`.

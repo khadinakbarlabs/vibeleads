@@ -2,24 +2,24 @@
   "name": "vibeleads-local",
   "plugins": [
     {
-      "name": "vibeleads-b2b",
-      "version": "0.5.2",
+      "name": "vibeleads",
+      "version": "2.0.0",
       "source": {
         "source": "local",
-        "path": "./plugin"
+        "path": "./connector"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Business & Operations"
     },
     {
-      "name": "vibeleads",
-      "version": "1.4.3",
+      "name": "vibeleads-b2b",
+      "version": "0.5.2",
       "source": {
         "source": "local",
-        "path": "./connector"
+        "path": "./plugin"
       },
       "policy": {
         "installation": "AVAILABLE",

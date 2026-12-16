@@ -4,9 +4,8 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-CONNECTED = ROOT / "connector/skills/vibeleads-core"
 B2B = ROOT / "plugin/skills/lead-engine"
-spec = importlib.util.spec_from_file_location("seller_plan", CONNECTED / "scripts/seller_plan.py")
+spec = importlib.util.spec_from_file_location("seller_plan", B2B / "scripts/seller_plan.py")
 planner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(planner)
 
@@ -78,10 +77,7 @@ class SellerIntakeTests(unittest.TestCase):
         self.assertEqual(action(plan, "organic-fit")["arguments"]["maxResults"], 2)
 
     def test_installed_method_contract(self):
-        for name in ("scripts/seller_plan.py", "references/seller-methods.json", "references/seller-intake.md"):
-            self.assertEqual((CONNECTED / name).read_bytes(), (B2B / name).read_bytes())
-        for path in (CONNECTED / "SKILL.md", B2B / "SKILL.md", ROOT / "connector/commands/find-leads.md"):
-            self.assertIn("seller-intake.md", path.read_text())
+        self.assertIn("seller-intake.md", (B2B / "SKILL.md").read_text())
         for method in json.loads(planner.MAP.read_text())["methods"]:
             self.assertTrue(all(source["url"].startswith("https://") for source in method["provenance"]))
 
