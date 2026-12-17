@@ -5,7 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 B2B = ROOT / "plugin/skills/lead-engine"
-spec = importlib.util.spec_from_file_location("seller_plan", B2B / "scripts/seller_plan.py")
+spec = importlib.util.spec_from_file_location("seller_plan", ROOT / "tools/lead-engine/seller_plan.py")
 planner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(planner)
 

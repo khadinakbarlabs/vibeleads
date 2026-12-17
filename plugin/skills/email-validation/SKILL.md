@@ -15,6 +15,6 @@ Apply the [shared operating contract](../lead-engine/references/operating-contra
 
 Deliver per-address status and reason, check type/tier/provider, checked time and run/evidence reference; summary counts, unprocessed items, cost/remaining budget, and a separately filtered email-ready file when requested. No messages are sent and no mailbox probe is represented as an outreach email.
 
-Keep richer verification details in the companion mapping described in the record contract when using the quality helper. Its canonical evidence supports classification but does not retain arbitrary provider/tier/reason/run fields. Do not omit these details from the final validation handoff.
+Keep richer verification details in the companion mapping described in the record contract when applying the quality rules. Canonical evidence supports classification but does not retain arbitrary provider/tier/reason/run fields. Do not omit these details from the final validation handoff.
 
 Blocked SMTP without another actual verdict is `unknown`; do not relabel it catch-all/risky. Do not recommend sending unverified addresses for warmup or manual tests as a validation workaround. Use only actual email counts; company-row counts are not email denominators. Preserve missing provider/tier as unknown rather than inventing them from check names.

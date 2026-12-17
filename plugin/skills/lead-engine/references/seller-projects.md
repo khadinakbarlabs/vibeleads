@@ -20,7 +20,7 @@ A save from a description could look like the following. Replace illustrative va
 
 Use the contextVersion returned by the latest read_site or open whenever saving a profile. An edit to an existing profile requires that version. If the version changes, reopen the project and merge the seller’s new preference with the current offer. If a refreshed website changes, use its full current reading to reassess what the seller offers today, even if an earlier quote still appears. The seller can open prior opportunities and receipts while this update is pending. If the project name already belongs to a different brief, explain the collision and use the intended existing project or a distinct name.
 
-When using a seller website, set the basis to website and attach one or more evidence entries with url and quote from the stored reading. On an offline skill-only host or older server without the project tool, continue with the seller intake helper and included search, using the current chat’s brief. Tell the seller when their project cannot be saved or recalled there.
+When using a seller website, set the basis to website and attach one or more evidence entries with url and quote from the stored reading. On an offline skill-only host or older server without the project tool, continue with the seller intake method map and included search, using the current chat’s brief. Tell the seller when their project cannot be saved or recalled there.
 
 ## Choose the next action
 

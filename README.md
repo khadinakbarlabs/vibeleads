@@ -127,4 +127,4 @@ A seller project can use your website to draft a buyer profile, remember your pr
 
 ## Release archives
 
-This checkout builds the connected VibeLeads 2.0.0 and VibeLeads B2B 0.5.2 candidates. The public downloads page shows which versions have been released. Choose a root ZIP for a host importer or a portable ZIP to extract the named plugin directory. Verify the download against `SHA256SUMS.txt`. To reproduce all four archives from a checkout, run `python3 scripts/package_distribution.py --output /absolute/path/outside-the-checkout`.
+This checkout builds the connected VibeLeads 2.0.0 and VibeLeads B2B 0.5.3 candidates. The public downloads page shows which versions have been released. Choose a root ZIP for a host importer or a portable ZIP to extract the named plugin directory. Verify the download against `SHA256SUMS.txt`. To reproduce all four archives from a checkout, run `python3 scripts/package_distribution.py --output /absolute/path/outside-the-checkout`.

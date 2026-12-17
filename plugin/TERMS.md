@@ -6,4 +6,4 @@ Code and original documentation are licensed under MIT. External data services a
 
 Results may be incomplete, stale or incorrect. Scores are research heuristics, not guarantees of contact deliverability, consent, purchasing authority, financing, legal eligibility, or sales outcomes. Review evidence and applicable rules before acting. The plugin prepares research and drafts; it supplies no automatic outreach, CRM connector or service account.
 
-The plugin is distributed under the [MIT license](LICENSE), including its warranty disclaimer. No hosted VibeLeads subscription or automatic purchase is included. Questions about the package can be raised through [support](SUPPORT.md). Directory availability does not constitute a guarantee of results or permission to collect from a source.
+The plugin is distributed under the [MIT license](LICENSE.md), including its warranty disclaimer. No hosted VibeLeads subscription or automatic purchase is included. Questions about the package can be raised through [support](SUPPORT.md). Directory availability does not constitute a guarantee of results or permission to collect from a source.

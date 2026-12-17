@@ -4,7 +4,7 @@ Find the right companies, understand why they might buy, and prepare a lead list
 
 VibeLeads is a skills-only plugin for your AI assistant. It brings the prospecting process together: ideal customer profiles, source selection, buying signals, company research, company and public contact enrichment, email validation, qualification, list hygiene, account plans, and outreach drafts. It also reuses scoped business context, improves targeting from deliberate feedback, resumes sessions, prepares bounded recurring research and produces private visual reports.
 
-**Live collection requires your own authenticated Apify account.** Use browser sign-in in a supported connector or the official CLI (`apify login`). A local client can also use an Apify API token from its secret environment. The skills-only package `vibeleads-b2b@vibeleads-local` can use your existing connection and does not add a second MCP server. Use your own account; data collection is billed there. Planning and working with files need no data connection. Setup details belong in the [connection guide](skills/lead-engine/references/connection-guide.md).
+**Live collection requires your own authenticated Apify account.** Run `apify login` once with the official Apify CLI; the CLI keeps your login. The skills-only package `vibeleads-b2b@vibeleads-local` can use your existing connection and does not add a second MCP server. Use your own account; data collection is billed there. Planning and working with files need no data connection. Setup details belong in the [connection guide](skills/lead-engine/references/connection-guide.md).
 
 ## Start with a normal request
 
@@ -74,15 +74,15 @@ Scheduled research uses the host’s supported scheduler with explicit scope, ti
 
 **Install from GitHub.** In Claude Code use `claude plugin marketplace add khadinakbarlabs/vibeleads` followed by `claude plugin install vibeleads-b2b@vibeleads-local`. Codex users can clone the repository, run `codex plugin marketplace add /absolute/path/to/vibeleads`, then `codex plugin add vibeleads-b2b@vibeleads-local`.
 
-**Install from a downloaded ZIP.** Extract a root ZIP into its own folder, or open the vibeleads-b2b folder from a portable ZIP. Change to the folder containing this README. Run the pair for your client.
+**Install from a downloaded ZIP.** Extract a root ZIP into its own folder, or open the vibeleads-b2b folder from a portable ZIP. Replace YOUR_FOLDER below with the full path of the folder containing this README, then run the pair for your client.
 
 ```sh
-claude plugin marketplace add "$PWD"
+claude plugin marketplace add YOUR_FOLDER
 claude plugin install vibeleads-b2b@vibeleads-b2b
 ```
 
 ```sh
-codex plugin marketplace add "$PWD"
+codex plugin marketplace add YOUR_FOLDER
 codex plugin add vibeleads-b2b@vibeleads-b2b
 ```
 
@@ -92,9 +92,9 @@ Cursor: copy the whole plugin into `~/.cursor/plugins/local/vibeleads-b2b`, relo
 
 See [platform support](https://github.com/khadinakbarlabs/vibeleads/blob/main/docs/platform-support.md) for tested and untested surfaces. Loading skills, connecting data, and marketplace approval are separate checks.
 
-## Optional local tools
+## Working with your own files
 
-Python 3.10+ is needed for the optional mapping, quality, reporting and existing-run reading helpers. Imports and reports need no account. Run reading uses your configured connection, preserves partial pages and starts no collection. Read the [record contract](skills/lead-engine/references/record-contract.md) before mapping source data.
+The plugin contains only instructions and reference text, no scripts. Your assistant maps, checks and reports on your files with its own tools. Imports and reports need no account. Reading an existing run uses your Apify CLI login, keeps partial pages and starts no collection. See the [record contract](skills/lead-engine/references/record-contract.md) and [local data workflow](skills/lead-engine/references/local-data-workflow.md).
 
 ## Trust
 
