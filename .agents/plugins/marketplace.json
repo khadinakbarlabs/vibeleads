@@ -16,7 +16,7 @@
     },
     {
       "name": "vibeleads-b2b",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "source": {
         "source": "local",
         "path": "./plugin"

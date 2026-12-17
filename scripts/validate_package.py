@@ -7,10 +7,15 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1] / "plugin"
+TOOLS = Path(__file__).resolve().parents[1] / "tools" / "lead-engine"
+# Claude plugin directory policy for unverified publishers: text/JSON/YAML/images only, non-image files <= 500 KiB in total.
+IMAGE_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico'}
+TEXT_EXTENSIONS = {'.md', '.txt', '.json', '.yaml', '.yml'}
+MAX_NON_IMAGE_BYTES = 500 * 1024
 SECRET = re.compile(r'apify_api_[A-Za-z0-9]{20,}|sk-(?:live-|proj-)?[A-Za-z0-9_-]{24,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----')
-TOP_FILES = {'README.md', 'LICENSE', 'PRIVACY.md', 'TERMS.md',
-             'SECURITY.md', 'SUPPORT.md', 'THIRD-PARTY-NOTICES.md', '.gitignore'}
-ALLOWED_EXTENSIONS = {'.md', '.json', '.py', '.yaml', '.png'}
+TOP_FILES = {'README.md', 'LICENSE.md', 'PRIVACY.md', 'TERMS.md',
+             'SECURITY.md', 'SUPPORT.md', 'THIRD-PARTY-NOTICES.md'}
+ALLOWED_EXTENSIONS = TEXT_EXTENSIONS | IMAGE_EXTENSIONS
 PRIVATE_NAME = re.compile(r'^(?:auth|credentials?|secrets?|tokens?|private[-_].*)(?:\.|$)', re.I)
 SECRET_KEY = re.compile(r'^(?:api[_-]?key|.*api[_-]?key|access[_-]?token|auth[_-]?token|password|.*password|secret|.*secret)$', re.I)
 TOP_DIRS = {'skills', '.claude-plugin', '.codex-plugin', '.cursor-plugin', 'assets'}
@@ -64,7 +69,7 @@ def release_files(root):
             raise ValueError('Unapproved release file: ' + str(relative))
         if any(part in {'node_modules', '.private', 'outputs', '.env', '.secrets'} or part.startswith('.env.') for part in relative.parts):
             raise ValueError('Private/dependency files are not allowed: ' + str(relative))
-        if path.name not in TOP_FILES and path.suffix not in ALLOWED_EXTENSIONS:
+        if path.suffix.lower() not in ALLOWED_EXTENSIONS:
             raise ValueError('Unapproved release extension: ' + str(relative))
         if PRIVATE_NAME.search(path.name):
             raise ValueError('Private credential/data filename: ' + str(relative))
@@ -88,8 +93,11 @@ def validate(root=ROOT):
         files = release_files(root)
     except ValueError as error:
         return {'passed': False, 'errors': [str(error)]}
+    non_image_bytes = sum(path.stat().st_size for path in files if path.suffix.lower() not in IMAGE_EXTENSIONS)
+    if non_image_bytes > MAX_NON_IMAGE_BYTES:
+        errors.append('Non-image files total %d bytes, over the %d-byte directory limit' % (non_image_bytes, MAX_NON_IMAGE_BYTES))
     for path in files:
-        if path.suffix in {'.md', '.json', '.py', '.yaml'} or path.name in {'LICENSE', '.gitignore'}:
+        if path.suffix.lower() in TEXT_EXTENSIONS:
             content = path.read_text(encoding='utf-8')
             if SECRET.search(content):
                 errors.append('Credential-shaped content: ' + str(path.relative_to(root)))
@@ -156,23 +164,41 @@ def validate(root=ROOT):
             errors.append('Invalid skill identity: ' + str(path.relative_to(root)))
         if not description or not 1 <= len(description.group(1).strip()) <= 1024:
             errors.append('Invalid description: ' + str(path.relative_to(root)))
+    return {'passed': not errors, 'errors': errors, 'skills': len(skills), 'files': len(files), 'non_image_bytes': non_image_bytes,
+            'inventory_sha256': hashlib.sha256('\n'.join(str(p.relative_to(root)) for p in files).encode()).hexdigest()}
+
+
+def validate_sources(tools=TOOLS):
+    """Check the maintainer catalog and schema snapshots kept outside the installable plugin."""
+    tools = Path(tools).resolve()
+    errors = []
     try:
-        catalog = json.loads((root / 'skills/lead-engine/references/source-catalog.json').read_text())
+        catalog = json.loads((tools / 'source-catalog.json').read_text())
         for row in catalog['actors']:
             if row['state'] == 'public_schema_verified':
                 if row.get('owner') != 'khadinakbar' or row.get('public') is not True or row.get('runtime_tested') is not False:
                     errors.append('Invalid owned/schema state: ' + row['name'])
-                schema_path = root / 'skills/lead-engine/references/schemas' / (row['name'] + '.json')
-                if not schema_path.exists(): errors.append('Missing source schema: ' + row['name'])
-    except (OSError, ValueError, KeyError): errors.append('Missing/invalid source catalog')
-    return {'passed': not errors, 'errors': errors, 'skills': len(skills), 'files': len(files),
-            'inventory_sha256': hashlib.sha256('\n'.join(str(p.relative_to(root)) for p in files).encode()).hexdigest()}
+                if not (tools / 'schemas' / (row['name'] + '.json')).exists():
+                    errors.append('Missing source schema: ' + row['name'])
+    except (OSError, ValueError, KeyError):
+        errors.append('Missing/invalid source catalog')
+    for path in sorted((tools / 'schemas').glob('*.json')):
+        try:
+            parsed = json.loads(path.read_text(encoding='utf-8'))
+        except ValueError:
+            errors.append('Invalid JSON: ' + path.name); continue
+        if SECRET.search(path.read_text(encoding='utf-8')) or has_secret_value(parsed):
+            errors.append('Credential value in schema: ' + path.name)
+        errors.extend(message + ': ' + path.name for message in schema_access_errors(parsed))
+    return {'passed': not errors, 'errors': errors}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
     args = parser.parse_args(); result = validate(args.root)
+    sources = validate_sources()
+    result['errors'] += sources['errors']; result['passed'] = result['passed'] and sources['passed']
     print(json.dumps(result, indent=2)); raise SystemExit(0 if result['passed'] else 1)
 
 

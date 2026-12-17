@@ -15,8 +15,8 @@ import tempfile
 from run_reader import (VERSION, SECRET_KEY, TaskError, CliTransport, identifier,
                         bounded_int, scrub, new_checkpoint, read_run)
 
-ROOT = Path(__file__).resolve().parents[3]
-_spec = importlib.util.spec_from_file_location('vibeleads_report_io', ROOT / 'skills/lead-reporting/scripts/lead_report.py')
+ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location('vibeleads_report_io', ROOT / 'lead-reporting/lead_report.py')
 reporter = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(reporter)
 quality = reporter.quality
 MAX_BYTES = 20 * 1024 * 1024

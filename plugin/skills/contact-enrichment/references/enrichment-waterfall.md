@@ -36,7 +36,7 @@ Support a named provider through an Actor that demonstrably uses the requested a
 
 If no authorized exact-source route is available, offer a clearly labeled alternative without claiming vendor affiliation. Changing publisher while keeping the same source is allowed within the current envelope; changing the requested underlying source needs agreement. Do not invent an endpoint, install a new server, expose vendor keys in chat, or present a sourced/pattern email as validator-backed.
 
-Apply this source-change gate to an exact required vendor source. When providers are examples or requested “where available,” use the suitable accurately attributed route without another confirmation solely for the alternative label. Preserve external IDs and richer provider details in a companion mapping when using the [quality helper's canonical contract](../../lead-engine/references/record-contract.md).
+Apply this source-change gate to an exact required vendor source. When providers are examples or requested “where available,” use the suitable accurately attributed route without another confirmation solely for the alternative label. Preserve external IDs and richer provider details in a companion mapping when using the [canonical quality contract](../../lead-engine/references/record-contract.md).
 
 ## Validation output mapping
 

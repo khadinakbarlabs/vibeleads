@@ -5,7 +5,7 @@ import math
 import re
 from pathlib import Path
 
-MAP = Path(__file__).resolve().parents[1] / "references" / "seller-methods.json"
+MAP = Path(__file__).resolve().parents[2] / "plugin" / "skills" / "lead-engine" / "references" / "seller-methods.json"
 TEXT_FIELDS = {"profile", "offer", "serviceTerm", "segment", "role", "market", "country",
                "language", "channelTopic", "intent", "constraints", "saleType"}
 LIST_FIELDS = {"segments", "allowedMethods"}

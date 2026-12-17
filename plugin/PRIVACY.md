@@ -2,7 +2,7 @@
 
 Publisher and maintainer: Khadin Akbar. This policy covers the open-source VibeLeads plugin at [the public repository](https://github.com/khadinakbarlabs/vibeleads).
 
-This skills-only package contains instructions, public source schema snapshots, examples, and offline quality/report/maintainer tools. It contains no hosted VibeLeads service, data-provider key or automatic telemetry. The offline helpers read specified local files and write requested outputs; they do not transmit them. Visual reports use embedded local styles/scripts, with no remote assets or tracking. Clicking an evidence link can open the user's source site.
+This skills-only package contains only instructions, public source summaries and examples, with no scripts. It contains no hosted VibeLeads service, data-provider key or automatic telemetry. The assistant reads the local files you name and writes the outputs you request; the package does not transmit them. Visual reports use embedded local styles/scripts, with no remote assets or tracking. Clicking an evidence link can open the user's source site.
 
 When the host follows the skills to collect data, the host assistant and the user’s chosen data service process submitted queries and results under their own policies. Live collection uses the user’s account. Runs, datasets and retained outputs may contain business/contact data. Keep queries minimal, use public business data, and review exports for unnecessary private information.
 

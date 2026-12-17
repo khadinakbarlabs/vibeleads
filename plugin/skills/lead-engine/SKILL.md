@@ -7,7 +7,7 @@ description: Use for seller introductions such as “I am a web designer” or �
 
 For a seller website, product, service, or returning brand, follow [seller projects and buyer intent](references/seller-projects.md). Use the website intake returned by `route_leads` when available. Reuse what the seller already shared, build an editable buyer profile, and use `decide` for the next search or check. Show the original buyer evidence, next action and actual cost per usable opportunity.
 
-For an offer or plain seller identity, follow [seller intake and discovery](references/seller-intake.md). Use its ranked methods and the access already available. This skills-only package can run the offline method helper; live Actor calls require a connected integration.
+For an offer or plain seller identity, follow [seller intake and discovery](references/seller-intake.md). Use its ranked methods and the access already available. Read its bundled method map directly; live Actor calls use the user's own Apify CLI login (`apify login`) or an existing Apify connection.
 
 
 Start with the user's requested result and available business context. Choose the shortest route below; a file report does not require connection onboarding, a new ICP, or a paid pilot. “Continue” needs a known prospecting task; generic code, release or writing work belongs to the relevant product workflow. Preserve all public skill IDs.
@@ -15,10 +15,10 @@ Start with the user's requested result and available business context. Choose th
 ## First useful result
 
 - **Offer or target unclear:** produce an editable segment, signal and exclusions using existing context. Ask only for information that changes the next dependent step.
-- **Supplied list or saved dataset:** inspect its columns, map intentionally, preserve source IDs/use state, and produce a quality table or report. Use [local import and run reader](references/local-data-workflow.md) for repeatable mapping, diagnostics, paging and artifacts. No account or collection budget is needed for local files.
+- **Supplied list or saved dataset:** inspect its columns, map intentionally, preserve source IDs/use state, and produce a quality table or report. Use the [local data workflow](references/local-data-workflow.md) for repeatable mapping, paging and artifacts. No account or collection budget is needed for local files.
 - **New company discovery:** select one segment and observable signal, explain sources/coverage and prepare a bounded pilot. Read [operating contract](references/operating-contract.md), [source access gate](references/access-safety.md), [contact-use gate](references/contact-use.md) and [connection guide](references/connection-guide.md) before a live start. Prefer owned Actors; verify permitted fallback only for genuine coverage/technical gaps. Denied source access does not permit a publisher switch. Keep optional contact extraction explicitly disabled, including enabled provider defaults.
 - **Named-account/contact enrichment:** reuse qualified companies, load the contact-use gate and relevant source guide, and fill only requested permitted fields. Quality and a public address never establish permission to message.
-- **Resume:** follow [session-continuity](../session-continuity/SKILL.md), reconcile the exact run/checkpoint, then resume only missing pages or fields. A timed-out start has an unknown outcome: read back before any new start. The bundled reader starts no collections and does not renew spending authority.
+- **Resume:** follow [session-continuity](../session-continuity/SKILL.md), reconcile the exact run/checkpoint, then resume only missing pages or fields. A timed-out start has an unknown outcome: read back before any new start. Reading an existing run starts no collection and does not renew spending authority.
 
 ## Essential decisions
 

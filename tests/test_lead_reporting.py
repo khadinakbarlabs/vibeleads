@@ -9,7 +9,7 @@ import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1] / "plugin"
-REPORT_SCRIPT = ROOT / 'skills/lead-reporting/scripts/lead_report.py'
+REPORT_SCRIPT = ROOT.parent / 'tools/lead-reporting/lead_report.py'
 spec = importlib.util.spec_from_file_location('lead_report', REPORT_SCRIPT)
 reporter = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reporter)
@@ -196,7 +196,7 @@ class ReportingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             src = Path(directory) / 'leads.json'; src.write_text('[]')
             with self.assertRaises(ValueError): reporter.validate_paths([src], [src])
-            with self.assertRaises(ValueError): reporter.validate_paths([src], [ROOT / 'docs/output.html'])
+            with self.assertRaises(ValueError): reporter.validate_paths([src], [reporter.ROOT / 'docs/output.html'])
             with self.assertRaises(ValueError): reporter.validate_paths([src], [Path(directory) / 'same', Path(directory) / 'same'])
 
     def test_existing_output_requires_explicit_overwrite(self):

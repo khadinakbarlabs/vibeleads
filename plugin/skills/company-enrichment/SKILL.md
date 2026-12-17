@@ -15,4 +15,4 @@ Apply the [shared operating contract](../lead-engine/references/operating-contra
 
 Deliver enriched records plus field-level source/date/provider, original identity, unresolved fields, conflicts, contact status and actual stage charges when known. Report how many records were enhanced and which fallback was used. Do not manufacture headcount, revenue or job authority to fill a column.
 
-For the optional quality helper, follow the [record contract](../lead-engine/references/record-contract.md): preserve original external IDs and richer enrichment details in a companion mapping or custom export before normalization. The helper drops unsupported fields; include the mapping in the final handoff.
+For quality checks, follow the [record contract](../lead-engine/references/record-contract.md): preserve original external IDs and richer enrichment details in a companion mapping or custom export before normalization. Canonical rows drop unsupported fields; include the mapping in the final handoff.

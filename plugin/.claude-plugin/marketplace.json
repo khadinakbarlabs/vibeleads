@@ -1,11 +1,16 @@
 {
   "name": "vibeleads-b2b",
-  "owner": {"name": "Khadin Akbar"},
+  "owner": {
+    "name": "Khadin Akbar"
+  },
   "plugins": [
     {
       "name": "vibeleads-b2b",
       "source": "./",
       "description": "Skills for qualifying buyers, researching accounts and reporting prospecting results."
     }
-  ]
+  ],
+  "metadata": {
+    "description": "VibeLeads B2B prospecting skills that run with your own Apify CLI login."
+  }
 }

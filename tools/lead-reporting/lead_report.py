@@ -14,8 +14,8 @@ from string import Template
 import tempfile
 from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parents[3]
-_spec = importlib.util.spec_from_file_location('vibeleads_quality', ROOT / 'skills/lead-list-quality/scripts/lead_quality.py')
+ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location('vibeleads_quality', ROOT / 'lead-list-quality/lead_quality.py')
 quality = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(quality)
 STATES = {'NOT_REPORTED', 'COMPLETE', 'VALID_EMPTY', 'PARTIAL', 'UPSTREAM_FAILED', 'FAILED', 'ABORTED', 'TIMED-OUT', 'PENDING'}

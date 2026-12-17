@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / 'plugin/skills/lead-engine/scripts/lead_io.py'
+SCRIPT = ROOT / 'tools/lead-engine/lead_io.py'
 sys.path.insert(0, str(SCRIPT.parent))
 spec = importlib.util.spec_from_file_location('lead_io', SCRIPT)
 io = importlib.util.module_from_spec(spec)
