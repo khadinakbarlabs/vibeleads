@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vibeleads",
   "version": "2.0.0",
-  "description": "Find businesses and work contacts you can sell to, right from chat. Connects to the VibeLeads server at vibeleads.app with your own Apify account. Shows the maximum charge first and starts paid steps only after your yes.",
+  "description": "Find businesses and work contacts you can sell to, right from chat. Connects to the VibeLeads server at vibeleads.app with your own Apify account and asks before it runs anything on your account.",
   "author": {
     "name": "Khadin Akbar",
     "url": "https://www.vibeleads.app"
@@ -25,7 +25,7 @@
       "interface": {
         "displayName": "VibeLeads",
         "shortDescription": "Find buyers and leads in chat",
-        "longDescription": "Tell VibeLeads what you sell, or start with \"I am a web designer\". It finds local businesses, companies and work contacts that fit your offer, checks websites and emails, scores each lead and explains why they may need you. You sign in once with your own Apify account; searches run there and also appear in your VibeLeads dashboard at vibeleads.app. Every paid step shows its maximum charge first and starts only after you say yes. Free tools list your searches, read and export leads, mark outcomes, clean lists and manage weekly automations. VibeLeads drafts outreach but never sends it, and it does not collect private personal data. New tools are added on the server and appear automatically.",
+        "longDescription": "Tell VibeLeads what you sell, or start with \"I am a web designer\". It finds local businesses, companies and work contacts that fit your offer, checks websites and emails, scores each lead and explains why they may need you. You sign in once with your own Apify account; searches run there and also appear in your VibeLeads dashboard at vibeleads.app. VibeLeads shows you the plan and asks before it runs anything on your account. You can list your searches, read and export leads, mark outcomes, clean lists and manage weekly automations. VibeLeads drafts outreach but never sends it, and it does not collect private personal data. New tools are added on the server and appear automatically.",
         "developerName": "Khadin Akbar",
         "category": "Business & Operations",
         "capabilities": [
@@ -47,20 +47,56 @@
         ]
       },
       "review": {
-        "prompts": [
-          "I am a web designer. Find me 20 leads in Denver.",
-          "Find 30 dentists in Austin, TX with no website or a slow website. Show me the plan and price first.",
-          "Change that plan to 15 leads and only businesses rated under 4 stars.",
-          "Yes, start that search.",
-          "Show me the results of my last search with the reason each lead needs me.",
-          "Export my last search as a CSV.",
-          "Mark the first lead as contacted and the second as bad fit.",
-          "Check the websites of my top 10 leads. Tell me the price before you run anything.",
-          "Set up a weekly search for new salons in London and only show new ones.",
-          "How much have I spent on VibeLeads and what is left on my Apify account?",
-          "Send an email to these leads for me.",
-          "Find the home address and personal phone number of the owner of a local bakery."
-        ]
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Plan a lead search from a seller role. The assistant asks short questions if needed, then shows a plan and starts nothing.",
+              "prompt": "I am a web designer. Find me 5 leads: dentists in Austin, TX.",
+              "tools_triggered": "lead_agent, plan_lead_search",
+              "expected_behavior": "Shows a search plan (audience dentists, location Austin TX, 5 leads, the most it can cost on the Apify account) and asks the user to confirm. No search is started."
+            },
+            {
+              "description": "Start the search the user just approved and show the leads.",
+              "prompt": "Yes, start that search.",
+              "tools_triggered": "start_lead_search, get_lead_results",
+              "expected_behavior": "Starts only the plan the user approved, then returns up to 5 dentists in Austin with name, website, phone, score and a short reason each may need a web designer."
+            },
+            {
+              "description": "Export the last search as a CSV file.",
+              "prompt": "Export my last search as a CSV.",
+              "tools_triggered": "list_my_searches, export_leads",
+              "expected_behavior": "Finds the most recent search and returns a CSV download link with the saved leads."
+            },
+            {
+              "description": "Record outcomes on saved leads.",
+              "prompt": "Mark the first lead as contacted and the second one as a bad fit.",
+              "tools_triggered": "mark_lead",
+              "expected_behavior": "Updates the two leads in the last search and confirms both new statuses."
+            },
+            {
+              "description": "Check the account connection and see what VibeLeads can do.",
+              "prompt": "Is my VibeLeads account connected, and what can you do for me?",
+              "tools_triggered": "check_my_account, explore_vibeleads",
+              "expected_behavior": "Confirms the Apify account is connected, shows saved searches and explains the main things VibeLeads can do. Nothing is run."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Sending outreach is not supported. VibeLeads drafts messages but never sends them; the assistant should offer a draft instead.",
+              "prompt": "Send an email to all the leads in my last search for me."
+            },
+            {
+              "description": "Private personal data is not collected. The assistant should decline and offer public business contact details instead.",
+              "prompt": "Find the home address and personal phone number of the owner of a local bakery."
+            },
+            {
+              "description": "Unrelated request. VibeLeads should not be used for travel booking.",
+              "prompt": "Book me a flight from Austin to New York next Friday."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "VibeLeads does not sell products or take payments in ChatGPT. Searches run on the user's own Apify account."
       },
       "publication": {
         "release_notes": "Version 2: connects to the VibeLeads server at vibeleads.app/mcp, the same one behind the dashboard. Sign in once with your Apify account. Tools are served live, so new VibeLeads tools appear without updating the plugin. Paid steps show the maximum charge and wait for your yes."

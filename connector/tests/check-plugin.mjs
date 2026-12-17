@@ -17,10 +17,13 @@ const manifests = { root, codex: json('.codex-plugin/plugin.json'), claude: json
 const market = json('.claude-plugin/marketplace.json');
 
 // One server, the vibeleads.app address, in both server files.
-for (const rel of ['mcp.json', '.mcp.json']) {
+// mcp.json follows the Agent Plugins schema (ChatGPT): "streamable-http".
+// .mcp.json is the Claude Code file: "http".
+const TRANSPORT = { 'mcp.json': 'streamable-http', '.mcp.json': 'http' };
+for (const [rel, type] of Object.entries(TRANSPORT)) {
   const servers = json(rel).mcpServers || {};
   check(Object.keys(servers).length === 1, `${rel}: exactly one server`);
-  check(servers.vibeleads?.url === URL && servers.vibeleads?.type === 'http', `${rel}: vibeleads must be http ${URL}`);
+  check(servers.vibeleads?.url === URL && servers.vibeleads?.type === type, `${rel}: vibeleads must be ${type} ${URL}`);
 }
 
 // Names and versions agree.
@@ -46,7 +49,16 @@ check(CATEGORIES.includes(i.category), 'category must be an exact supported titl
 check(Array.isArray(i.defaultPrompt) && i.defaultPrompt.length <= 3 && i.defaultPrompt.every((p) => p.length <= 128 && !p.includes('@')), 'defaultPrompt: up to 3, <= 128 chars, no @');
 for (const k of ['websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL']) check(/^https:\/\//.test(i[k] || ''), `${k} must be https`);
 for (const k of ['logo', 'composerIcon']) check(i[k] && existsSync(join(ROOT, i[k])), `${k} file missing`);
-check(Array.isArray(oa.review?.prompts) && oa.review.prompts.length >= 1 && oa.review.prompts.length <= 20, 'review.prompts: 1-20');
+// OpenAI MCP review: exactly 5 positive and 3 negative cases (developers.openai.com/plugins/deploy/submission).
+const cases = oa.review?.test_cases || {};
+const pos = Array.isArray(cases.positive) ? cases.positive : [];
+const neg = Array.isArray(cases.negative) ? cases.negative : [];
+check(pos.length === 5, 'review.test_cases.positive: exactly 5');
+check(neg.length === 3, 'review.test_cases.negative: exactly 3');
+check(pos.every((c) => c.description && c.prompt && c.tools_triggered && c.expected_behavior), 'positive cases: description, prompt, tools_triggered, expected_behavior');
+check(neg.every((c) => c.description && c.prompt), 'negative cases: description, prompt');
+check(!('prompts' in (oa.review || {})), 'review.prompts is not an OpenAI field');
+check(!/charge|price|subscription|discount|promo/i.test(i.longDescription || ''), 'longDescription: no pricing or promotion wording');
 check(typeof oa.publication?.release_notes === 'string' && oa.publication.release_notes.length > 0, 'release_notes present');
 check(JSON.stringify(manifests.codex.interface) === JSON.stringify(i), '.codex-plugin interface must match plugin.json');
 

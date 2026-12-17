@@ -1,7 +1,7 @@
 {
   "name": "vibeleads",
   "version": "2.0.0",
-  "description": "Find businesses and work contacts you can sell to, right from chat. Connects to the VibeLeads server at vibeleads.app with your own Apify account. Shows the maximum charge first and starts paid steps only after your yes.",
+  "description": "Find businesses and work contacts you can sell to, right from chat. Connects to the VibeLeads server at vibeleads.app with your own Apify account and asks before it runs anything on your account.",
   "author": {
     "name": "Khadin Akbar",
     "url": "https://www.vibeleads.app"
@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "VibeLeads",
     "shortDescription": "Find buyers and leads in chat",
-    "longDescription": "Tell VibeLeads what you sell, or start with \"I am a web designer\". It finds local businesses, companies and work contacts that fit your offer, checks websites and emails, scores each lead and explains why they may need you. You sign in once with your own Apify account; searches run there and also appear in your VibeLeads dashboard at vibeleads.app. Every paid step shows its maximum charge first and starts only after you say yes. Free tools list your searches, read and export leads, mark outcomes, clean lists and manage weekly automations. VibeLeads drafts outreach but never sends it, and it does not collect private personal data. New tools are added on the server and appear automatically.",
+    "longDescription": "Tell VibeLeads what you sell, or start with \"I am a web designer\". It finds local businesses, companies and work contacts that fit your offer, checks websites and emails, scores each lead and explains why they may need you. You sign in once with your own Apify account; searches run there and also appear in your VibeLeads dashboard at vibeleads.app. VibeLeads shows you the plan and asks before it runs anything on your account. You can list your searches, read and export leads, mark outcomes, clean lists and manage weekly automations. VibeLeads drafts outreach but never sends it, and it does not collect private personal data. New tools are added on the server and appear automatically.",
     "developerName": "Khadin Akbar",
     "category": "Business & Operations",
     "capabilities": [
