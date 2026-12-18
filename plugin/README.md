@@ -6,6 +6,12 @@ VibeLeads is a skills-only plugin for your AI assistant. It brings the prospecti
 
 **Live collection requires your own authenticated Apify account.** Run `apify login` once with the official Apify CLI; the CLI keeps your login. The skills-only package `vibeleads-b2b@vibeleads-local` can use your existing connection and does not add a second MCP server. Use your own account; data collection is billed there. Planning and working with files need no data connection. Setup details belong in the [connection guide](skills/lead-engine/references/connection-guide.md).
 
+## Data sources, legal basis and opt-out
+
+- **Where the data comes from:** public business information only: company websites, business directories and maps listings, public job posts, public reviews, public company registries and public professional profiles. VibeLeads collects it through VibeLeads Actors that run on the user's own Apify account; the plugin holds no database of people.
+- **Legal basis:** legitimate interest in business-to-business outreach (GDPR Article 6(1)(f)), limited to work contact details that a business or professional has made public. Users must keep requests minimal and follow the outreach rules that apply to them.
+- **Opt-out:** anyone listed can ask to be removed by e-mailing khadinakbaronline@gmail.com with the business name or address to suppress. The maintainer replies to confirm. Because each search runs on a user's own account, users must also honour removal requests: delete the person from their exports and add them to their do-not-contact list so later searches skip them.
+
 ## Start with a normal request
 
 - “I sell SEO to dentists. Find 25 independent clinics in Austin with evidence of a website or reputation problem.”

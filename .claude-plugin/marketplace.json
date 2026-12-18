@@ -14,7 +14,7 @@
       "name": "vibeleads-b2b",
       "source": "./plugin",
       "description": "Backup when you cannot add the connector: B2B prospecting skills that run with your own Apify CLI login.",
-      "version": "0.5.3"
+      "version": "0.5.4"
     }
   ],
   "metadata": {
